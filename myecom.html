@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My E-Commerce Store</title>
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: black;
+            color: white;
+        }
+
+        #h1 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .cart {
+            font-size: 25px;
+            background-color: white;
+            color: blue;
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #cartNumber {
+            background-color: red;
+            color: white;
+            font-size: 14px;
+            border-radius: 50%;
+            padding: 5px 9px;
+        }
+
+        /* PRODUCT SECTION */
+
+        #h2 {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product-box {
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+            background-color: white;
+        }
+
+        .product-image {
+            height: 180px;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .product-price {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* BUTTONS */
+
+        button {
+            background-color: rgb(45, 143, 189);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* SHOPPING CART */
+
+        #cart-box {
+            background-color: #c0dbdb;
+            padding: 25px;
+            margin: 30px 20px;
+            border-radius: 15px;
+        }
+
+        #cart-box h3 {
+            text-align: center;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            padding: 12px;
+            background-color: white;
+            border-bottom: 1px solid #ddd;
+            border-radius: 5px;
+            flex-wrap: wrap;
+        }
+
+        .item-name {
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: green;
+        }
+
+        .qty-btn {
+            background-color: #0056b3;
+            padding: 7px 12px;
+        }
+
+        .delete-btn {
+            background-color: red;
+        }
+
+        #totalText {
+            text-align: right;
+            font-size: 22px;
+            color: green;
+        }
+
+        #clearCart {
+            background-color: red;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* SMALLER SCREENS */
+
+        @media (max-width: 900px) {
+            #container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            #container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            #h1 {
+                font-size: 21px;
+            }
+
+            .cart-item {
+                justify-content: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1 id="h1">My Store</h1>
+
+        <div class="cart">
+            🛒
+            <span id="cartNumber">0</span>
+        </div>
+
+    </header>
+
+    <!-- PRODUCTS -->
+
+    <h2 id="h2">Our Products</h2>
+
+    <div id="container">
+
+        <div class="product-box">
+
+            <img src="/images/laptop.jpg"
+                alt="Laptop"
+                class="product-image">
+
+            <p class="product-name">Laptop</p>
+
+            <p class="product-price">₦450,000</p>
+
+            <button onclick="addToCart('Laptop', 450000)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-box">
+
+            <img src="/images/phone.jpg"
+                alt="Smartphone"
+                class="product-image">
+
+            <p class="product-name">Smartphone</p>
+
+            <p class="product-price">₦250,000</p>
+
+            <button onclick="addToCart('Smartphone', 250000)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-box">
+
+            <img src="/images/headphone.jpg"
+                alt="Headphones"
+                class="product-image">
+
+            <p class="product-name">Headphones</p>
+
+            <p class="product-price">₦50,000</p>
+
+            <button onclick="addToCart('Headphones', 50000)">
+                Add to Cart
+            </button>
+
+        </div>
+
+        <div class="product-box">
+
+            <img src="/images/watch.jpg"
+                alt="Watch"
+                class="product-image">
+
+            <p class="product-name">Watch</p>
+
+            <p class="product-price">₦75,000</p>
+
+            <button onclick="addToCart('Watch', 75000)">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SHOPPING CART -->
+
+    <div id="cart-box">
+
+        <h3>Shopping Cart</h3>
+
+        <div id="cartList">
+
+            <p class="empty-cart">Your cart is empty.</p>
+
+        </div>
+
+        <h4 id="totalText">Total: ₦0</h4>
+
+        <button id="clearCart" onclick="clearCart()">
+            Clear Cart
+        </button>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // =================================
+        // 1. CREATE THE CART ARRAY
+        // =================================
+
+        let cart = [];
+
+        // =================================
+        // 2. ADD PRODUCT TO CART
+        // =================================
+
+        function addToCart(name, price) {
+
+            // Check whether product already exists
+
+            const foundItem = cart.find(function(item) {
+
+                return item.name === name;
+
+            });
+
+            if (foundItem) {
+
+                // Increase existing product quantity
+
+                foundItem.quantity += 1;
+
+            } else {
+
+                // Add new product to cart
+
+                cart.push({
+
+                    name: name,
+
+                    price: price,
+
+                    quantity: 1
+
+                });
+
+            }
+
+            // Update the shopping cart display
+
+            renderCart();
+
+        }
+
+        // =================================
+        // 3. INCREASE PRODUCT QUANTITY
+        // =================================
+
+        function increaseQty(index) {
+
+            cart[index].quantity += 1;
+
+            renderCart();
+
+        }
+
+        // =================================
+        // 4. DECREASE PRODUCT QUANTITY
+        // =================================
+
+        function decreaseQty(index) {
+
+            if (cart[index].quantity > 1) {
+
+                cart[index].quantity -= 1;
+
+            } else {
+
+                // Remove product if quantity becomes zero
+
+                cart.splice(index, 1);
+
+            }
+
+            renderCart();
+
+        }
+
+        // =================================
+        // 5. DELETE PRODUCT
+        // =================================
+
+        function deleteItem(index) {
+
+            cart.splice(index, 1);
+
+            renderCart();
+
+        }
+
+        // =================================
+        // 6. CLEAR ENTIRE CART
+        // =================================
+
+        function clearCart() {
+
+            cart = [];
+
+            renderCart();
+
+        }
+
+        // =================================
+        // 7. DISPLAY CART CONTENTS
+        // =================================
+
+        function renderCart() {
+
+            const cartListElement =
+                document.getElementById("cartList");
+
+            // Clear previous cart display
+
+            cartListElement.innerHTML = "";
+
+            // Variables for calculations
+
+            let sumTotal = 0;
+
+            let totalQuantity = 0;
+
+            // Check if cart is empty
+
+            if (cart.length === 0) {
+
+                cartListElement.innerHTML =
+                    '<p class="empty-cart">Your cart is empty.</p>';
+
+            }
+
+            // Loop through every product
+
+            cart.forEach(function(item, index) {
+
+                // Calculate total price
+
+                sumTotal += item.price * item.quantity;
+
+                // Calculate total quantity
+
+                totalQuantity += item.quantity;
+
+                // Create cart item container
+
+                const cartItem = document.createElement("div");
+
+                cartItem.classList.add("cart-item");
+
+                // Product name
+
+                const itemName = document.createElement("span");
+
+                itemName.classList.add("item-name");
+
+                itemName.textContent = item.name;
+
+                // Product price
+
+                const itemPrice = document.createElement("span");
+
+                itemPrice.classList.add("item-price");
+
+                itemPrice.textContent =
+                    "₦" + (item.price * item.quantity).toLocaleString("en-NG");
+
+                // Decrease button
+
+                const decreaseButton = document.createElement("button");
+
+                decreaseButton.classList.add("qty-btn");
+
+                decreaseButton.textContent = "-";
+
+                decreaseButton.addEventListener("click", function() {
+
+                    decreaseQty(index);
+
+                });
+
+                // Quantity
+
+                const quantity = document.createElement("span");
+
+                quantity.textContent = item.quantity;
+
+                // Increase button
+
+                const increaseButton = document.createElement("button");
+
+                increaseButton.classList.add("qty-btn");
+
+                increaseButton.textContent = "+";
+
+                increaseButton.addEventListener("click", function() {
+
+                    increaseQty(index);
+
+                });
+
+                // Delete button
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.classList.add("delete-btn");
+
+                deleteButton.textContent = "Delete";
+
+                deleteButton.addEventListener("click", function() {
+
+                    deleteItem(index);
+
+                });
+
+                // Add all elements to the cart item
+
+                cartItem.append(
+
+                    itemName,
+
+                    itemPrice,
+
+                    decreaseButton,
+
+                    quantity,
+
+                    increaseButton,
+
+                    deleteButton
+
+                );
+
+                // Add cart item to cart list
+
+                cartListElement.appendChild(cartItem);
+
+            });
+
+            // =================================
+            // UPDATE TOTAL PRICE
+            // =================================
+
+            document.getElementById("totalText").textContent =
+
+                "Total: ₦" + sumTotal.toLocaleString("en-NG");
+
+            // =================================
+            // UPDATE CART COUNTER
+            // =================================
+
+            document.getElementById("cartNumber").textContent =
+
+                totalQuantity;
+
+        }
+
+        // Render the initial empty cart
+
+        renderCart();
+
+    </script>
+
+</body>
+
+</html>
